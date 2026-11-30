@@ -1,0 +1,21 @@
+{
+  "franklin/property-taxes": [
+    "Inside Franklin city limits, a home is taxed by both the City of Franklin and Williamson County. Many people are surprised that there are two. Some buyers miss it at closing and first see it on their first tax bill.",
+    "I share the latest tax information with my clients when we talk about a home, and it is covered again at closing."
+  ],
+  "brentwood/property-taxes": [
+    "Inside Brentwood city limits, a home pays both city and county property tax. Many people moving from out of state are surprised by that.",
+    "The question I hear most is how often taxes go up. Rates are set by local governments each year and can change with new budgets or a reappraisal, so I cannot predict them. The rate sources above are the place to check."
+  ],
+  "nashville/property-taxes": [
+    "Nashville's combined Metro rate is higher than the Williamson County city rates, so people moving from Franklin or Brentwood are often surprised. You can compare them side by side on the <a href=\"/property-taxes/\">Middle Tennessee property tax rates</a> page.",
+    "I give relocating clients my <a href=\"/checklists\">relocation checklist</a> and go over it with them. Not every item applies to every client, but it can bring up something they had not thought about. Before closing, I also suggest confirming with your lender that everything is buttoned up and nothing has changed."
+  ],
+  "nashville/schools": [
+    "I confirm the zoned school with the district for my clients, using the exact address.",
+    "I have seen families buy a home planning to be zoned for a different school, or to request a transfer later, and it did not work out. Zones can change and transfers are not guaranteed. The district decides, so it is worth confirming zoning before you buy."
+  ],
+  "franklin/home-prices": [
+    "When I help a seller, I price the home by running comparable sales (comps)."
+  ]
+}

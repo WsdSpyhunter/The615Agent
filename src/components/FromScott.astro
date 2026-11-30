@@ -1,0 +1,11 @@
+---
+import notes from '../data/from-scott.json';
+const { city, page } = Astro.props;
+const paras: string[] | undefined = (notes as Record<string, string[]>)[`${city.slug}/${page}`];
+---
+{paras && (
+  <section class="s band"><div class="wrap prose">
+    <div class="sh"><div><span class="kicker navy">From Scott</span><h2>A note from my own experience</h2></div></div>
+    {paras.map((p) => <p set:html={p} />)}
+  </div></section>
+)}
