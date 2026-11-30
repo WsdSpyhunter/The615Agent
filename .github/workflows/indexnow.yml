@@ -1,0 +1,33 @@
+name: IndexNow
+
+# After a deploy, tell Bing and other IndexNow engines which pages changed (new blog posts, or a site-wide change).
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every page in the sitemap"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Wait for the new pages to be live
+        run: sleep 60
+      - name: Submit to IndexNow
+        run: node scripts/seo/indexnow.mjs ${{ github.event.inputs.all == 'true' && '--all' || '' }}
