@@ -57,9 +57,9 @@
         "closing",
         "closing disclosure"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-11-30",
+      "slug": "closing-costs-tennessee-estimate-cash-to-close"
     },
     {
       "id": "t04",
