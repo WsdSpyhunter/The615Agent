@@ -25,7 +25,7 @@ const blurb = (p: any): string => ({
   'buying': `The steps to buy a home in ${CN}, from pre-approval to closing, with today's local numbers.`,
 } as Record<string, string>)[p.key] ?? '';
 ---
-<GuideLayout city={city} title={`${CN} TN Real Estate Guide: Market, Prices and Moving`} description={`A local guide to ${CN}, Tennessee real estate by Scott Davis, REALTOR®: current market data (median price ${usd(f.medianPrice)}), prices and more, with sources and dates.`} h1={`${CN}, TN <em>real estate guide</em>`} lead={`A local, data-backed guide to buying or selling a home in ${CN}, Tennessee. Every number is sourced and dated, and it is updated automatically.`} updated={M.asOf}>
+<GuideLayout city={city} title={`${CN} TN Real Estate Guide: Market, Prices and Moving`} description={`A local guide to ${CN}, Tennessee real estate by Scott Davis, REALTOR®: median price ${usd(f.medianPrice)}, taxes and moving info, all sourced and dated.`} h1={`${CN}, TN <em>real estate guide</em>`} lead={`A local, data-backed guide to buying or selling a home in ${CN}, Tennessee. Every number is sourced and dated, and it is updated automatically.`} updated={M.asOf}>
   <section class="s"><div class="wrap">
     <div class="sh"><div><span class="kicker navy">Start here</span><h2>{CN} at a glance</h2></div></div>
     <p class="answer">As of {dateLong(f.asOf)}, the median sale price in {CN}, Tennessee was {usd(f.medianPrice)} ({signed(f.yoy)} from a year earlier), with homes selling in a median of {f.dom} days (source: Redfin Data Center). {city.hubFact}</p>

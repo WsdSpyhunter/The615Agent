@@ -46,7 +46,19 @@ const agentSchema = {
   employee: { '@type': 'Person', name: site.agent, jobTitle: site.title, telephone: site.phone, email: site.email },
   sameAs: [...Object.values(site.social).filter(Boolean), 'https://scottdavis-tn.remax.com/'],
 };
-const schemas = [agentSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  logo: new URL('/img/logo-615-agent.png', site.url).toString(),
+  email: site.email,
+  telephone: site.phone,
+  sameAs: agentSchema.sameAs,
+};
+const isHome = Astro.url.pathname === '/';
+const schemas = [agentSchema, ...(isHome ? [orgSchema] : []), ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
 ---
 <!doctype html>
 <html lang="en">

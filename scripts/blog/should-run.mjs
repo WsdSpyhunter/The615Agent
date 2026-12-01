@@ -1,5 +1,5 @@
 // Guard for the scheduled run: GitHub cron is in UTC, so the workflow starts twice and this decides which start counts.
-// It runs on a weekday between 8:00 AM and 7:59 PM Central when the newest draft is at least 3 days old and fewer than 3 drafts are waiting for approval. The schedule fires every weekday (GitHub sometimes starts a scheduled run hours late, or drops it), so a missed Monday or Thursday is made up the next day instead of leaving a gap of a week. Manual runs (the Run button, or Regenerate in a proof email) always go ahead.
+// It runs on a weekday between 8:00 AM and 7:59 PM Central when the newest draft is at least 3 days old, no more than 2 drafts were made in the last 7 days, and fewer than 3 drafts are waiting for approval. The schedule fires every weekday (GitHub sometimes starts a scheduled run hours late, or drops it), so a missed Monday or Thursday is made up the next day instead of leaving a gap of a week. Manual runs (the Run button, or Regenerate in a proof email) always go ahead.
 import { appendFileSync } from 'node:fs';
 import { readJson, listDir } from './lib.mjs';
 
@@ -19,4 +19,8 @@ const last = [...topics.filter((t) => ['draft', 'published'].includes(t.status))
 const daysSince = last ? Math.round((Date.parse(day) - Date.parse(last)) / 86400000) : 99;
 const needed = parts.weekday === 'Fri' ? 2 : 3; // Friday counts one day early because Saturday and Sunday never run
 if (daysSince < needed) { out(false, `last draft was ${daysSince} day(s) ago; the next one is due after ${needed} days`); process.exit(0); }
+// Steady pace: never more than 2 drafts in any 7 days (with the 3-day gap above, posts land 3 to 4 days apart).
+const dates = [...topics.filter((t) => ['draft', 'published'].includes(t.status)).map((t) => t.usedOn), ...drafts.map((d) => d?.created)].filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || ''));
+const lastWeek = new Set(dates.filter((x) => Math.round((Date.parse(day) - Date.parse(x)) / 86400000) < 7)).size;
+if (lastWeek >= 2) { out(false, `${lastWeek} drafts in the last 7 days; the weekly limit is 2`); process.exit(0); }
 out(true, `${parts.weekday} ${hour}:xx Central, last draft ${daysSince} days ago`);

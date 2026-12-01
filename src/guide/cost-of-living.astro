@@ -12,7 +12,7 @@ const acs = "U.S. Census Bureau, American Community Survey 5-Year Estimates (202
 const faqSchema = (faq: any[]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
 const rows = censusRows(CS);
 const title = `${CN} TN Cost of Living: Income, Rent and Home Values`;
-const description = `${CN}, TN median household income ${usd(cf.medianHouseholdIncome)}, median rent ${usd(cf.medianGrossRent)} a month, median home value ${usd(cf.medianHomeValue)} (Census) and median sale price ${usd(f.medianPrice)} (Redfin).`;
+const description = `${CN}, TN median household income ${usd(cf.medianHouseholdIncome)}, rent ${usd(cf.medianGrossRent)} a month, home value ${usd(cf.medianHomeValue)} (Census) and sale price ${usd(f.medianPrice)} (Redfin).`;
 const faq = [
   { q: `What is the cost of living in ${CN}, TN?`, a: `There is no single official number. The Census Bureau's American Community Survey (2020-2024) shows a median household income of ${usd(cf.medianHouseholdIncome)}, median rent of ${usd(cf.medianGrossRent)} a month and a median owner-estimated home value of ${usd(cf.medianHomeValue)} for ${CN} city. Redfin's median sale price was ${usd(f.medianPrice)} as of ${when}.` },
   { q: `What is the median rent in ${CN}, TN?`, a: `The Census Bureau's median gross rent for ${CN} city was ${usd(cf.medianGrossRent)} a month (American Community Survey, 2020-2024). It covers units that pay rent and varies by size, age and location.` },
