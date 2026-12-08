@@ -1,8 +1,8 @@
 name: Blog draft
 
 # Writes a new blog draft about every 3 days (checked each weekday morning and early afternoon) and emails you the proof.
-# GitHub cron runs in UTC and often starts late or drops a run, so it is tried three times each weekday (13:17, 14:43 and 18:37 UTC, off the top of the hour).
-# scripts/blog/should-run.mjs decides whether to draft: 8 AM to 8 PM Central, last draft at least 3 days old, fewer than 3 waiting. Nothing is published until you press Approve in the email.
+# The main alarm clock is the Cloudflare timer in worker/wrangler.toml (event blog-schedule). GitHub's cron below often starts hours late, so it is only the backup.
+# scripts/blog/should-run.mjs decides whether to draft: 8 AM to midnight Central, last draft at least 3 days old, fewer than 3 waiting. Nothing is published until you press Approve in the email.
 on:
   schedule:
     - cron: '17 13 * * 1-5'
@@ -27,7 +27,7 @@ on:
         required: false
         type: string
   repository_dispatch:
-    types: [blog-regenerate, blog-idea]
+    types: [blog-regenerate, blog-idea, blog-schedule]
 
 permissions:
   contents: write

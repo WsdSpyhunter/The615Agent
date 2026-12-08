@@ -135,6 +135,11 @@ async function handleSave(request, env) {
 }
 
 export default {
+  // Cloudflare timer (see [triggers] in wrangler.toml). It only asks GitHub to check; scripts/blog/should-run.mjs decides whether to draft.
+  async scheduled(event, env) {
+    const res = await dispatch(env, 'blog-schedule');
+    if (!res.ok) throw new Error(`Blog timer: GitHub answered ${res.status}`);
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     try {

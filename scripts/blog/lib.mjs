@@ -7,7 +7,7 @@ export const writeJson = (p, v) => writeFileSync(p, JSON.stringify(v, null, 2) +
 export const slugify = (s) => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 70).replace(/-$/, '');
 export const words = (md) => (md.replace(/[#>*_`\[\]\(\)!|-]/g, ' ').match(/\b[\w'’]+\b/g) || []).length;
 export const hashInt = (s) => parseInt(createHash('sha1').update(s).digest('hex').slice(0, 8), 16);
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date()); // Central date, so an evening draft is not dated tomorrow
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const listDir = (d) => (existsSync(d) ? readdirSync(d) : []);
 

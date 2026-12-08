@@ -52,4 +52,10 @@ r = await req('/save', { method: 'POST', body: form('draft') }); assert.equal(r.
 assert.equal(store['drafts/my-post.json'].title, 'New title'); assert.equal(store['drafts/my-post.json'].hero.id, 2); assert.ok(!store['drafts/my-post.json'].body.includes('<script'), 'script stripped');
 r = await req('/save', { method: 'POST', body: form('publish') }); assert.match(await r.text(), /Saved and approved/);
 r = await req('/save', { method: 'POST', body: form('publish') }); assert.equal(r.status, 409, 'session cannot publish twice');
+// the timer asks GitHub to check, and reports a failure
+calls.length = 0;
+await worker.scheduled({}, env);
+assert.ok(calls.some((c) => c[0] === 'POST' && c[1].endsWith('/dispatches')), 'timer dispatch sent');
+globalThis.fetch = async () => new Response('', { status: 401 });
+await assert.rejects(() => worker.scheduled({}, env), /401/);
 console.log('Worker tests passed.');
