@@ -630,9 +630,9 @@
         "traffic",
         "i-65"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-12-08",
+      "slug": "i-65-commute-franklin-nashville-planning"
     },
     {
       "id": "t34",
