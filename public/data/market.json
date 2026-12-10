@@ -89,7 +89,7 @@
           "threeMonthsAgo": 29
         }
       },
-      "commentary": "As of November 30, 2026, Franklin's overall market rating leans toward buyers, though the sources disagree noticeably. Zillow's Market Temperature Index is 28 (Buyer's), while Redfin's 3.8 months of supply reads as Seller's and Realtor.com's Williamson County hotness score of 44.7 out of 100 reads as Middling. The median sale price is $884,358, up 6.8% from a year earlier, and the trend is steady."
+      "commentary": "As of November 30, 2026, Franklin's market leans toward buyers, though the sources disagree noticeably. Zillow's Market Temperature Index of 28 reads Buyer's, Redfin's 3.8 months of supply reads Seller's, and Realtor.com's score of 44.7 of 100 for Williamson County reads Middling. The median sale price was $884,358, up 6.8% from a year earlier, with active listings up 11%."
     },
     "brentwood": {
       "name": "Brentwood",
@@ -152,7 +152,7 @@
           "threeMonthsAgo": 30
         }
       },
-      "commentary": "As of November 30, 2026, Brentwood's market leans toward buyers, based on rolling 3-month figures. Zillow's index of 32 reads Buyer's, while Redfin's 5.7 months of supply reads Balanced and Realtor.com's Williamson County hotness score of 44.7 of 100 reads Middling, so the sources differ somewhat. The median sale price was $1,236,603, down 16.0% from a year earlier, with a median of 72 days on market."
+      "commentary": "Brentwood's overall rating leans toward buyers as of November 30, 2026, based on rolling 3-month figures. The sources differ somewhat: Zillow's Market Temperature Index is 32 (Buyer's), Redfin's months of supply is 5.7 (Balanced), and Realtor.com's Williamson County hotness is 44.7 of 100 (Middling). The median sale price is $1,236,603, down 16.0% from a year earlier, with a median of 72 days on market."
     },
     "spring-hill": {
       "name": "Spring Hill",
@@ -215,7 +215,7 @@
           "threeMonthsAgo": 24
         }
       },
-      "commentary": "As of November 30, 2026, Spring Hill's market leans toward buyers, though the sources disagree noticeably. Zillow's Market Temperature Index is 30 (Buyer's), Redfin's 5.1 months of supply reads Balanced, and Realtor.com's Maury County hotness score of 36.3 out of 100 reads Cool. Zillow's index is up 6 points over three months, and the median sale price of $519,523 is down 2.4% from a year earlier."
+      "commentary": "As of November 30, 2026, Spring Hill's market leans toward buyers, though the sources disagree noticeably: Zillow's Market Temperature Index is 30 (Buyer's), Redfin's months of supply is 5.1 (Balanced), and Realtor.com's Maury County hotness score is 36.3 of 100 (Cool). The trend is heating, with Zillow's index up 6 points over three months. The median sale price is $519,523, down 2.4% from a year earlier, and median days on market is 77."
     },
     "thompsons-station": {
       "name": "Thompson's Station",
@@ -278,7 +278,7 @@
           "threeMonthsAgo": 35
         }
       },
-      "commentary": "As of November 30, 2026, Thompson's Station leans toward buyers, though the sources differ: Zillow's index of 32 reads Buyer's, Redfin's 5.4 months of supply reads Balanced, and Realtor.com's Williamson County hotness score of 44.7 reads Middling. The median sale price was $869,369, down 5.5% from a year earlier, and median days on market was 78. This is a small market, so figures can swing month to month."
+      "commentary": "As of November 30, 2026, Thompson's Station leans toward buyers, though the sources do not fully agree: Zillow's index of 32 reads Buyer's, Redfin's 5.4 months of supply reads Balanced, and Realtor.com's Williamson County hotness score of 44.7 reads Middling. Zillow's index is down 3 points over three months, and the median sale price is $869,369, down 5.5% from a year earlier. This is a small market, so figures can swing month to month."
     },
     "nolensville": {
       "name": "Nolensville",
@@ -341,7 +341,7 @@
           "threeMonthsAgo": 24
         }
       },
-      "commentary": "Nolensville is rated a balanced market tilting slightly toward buyers as of November 30, 2026, though the sources disagree. Zillow's Market Temperature Index reads 35 (Buyer's), while Redfin's 3.1 months of supply reads Seller's, and Realtor.com's Williamson County hotness of 44.7 out of 100 reads Middling. This is a small market with relatively few active listings, so figures can swing from month to month."
+      "commentary": "Nolensville is rated a balanced market, tilting slightly toward buyers, as of November 30, 2026. The sources disagree: Zillow's Market Temperature Index of 35 reads Buyer's, Redfin's 3.1 months of supply reads Seller's, and Realtor.com's Williamson County hotness score of 44.7 of 100 reads Middling. Zillow's index is up 11 points over three months, and with only 74 active listings, figures can swing month to month."
     },
     "nashville": {
       "name": "Nashville",
@@ -404,7 +404,7 @@
           "threeMonthsAgo": 25
         }
       },
-      "commentary": "Nashville is rated a buyer's market as of November 30, 2026, with Zillow, Redfin, and Realtor.com all pointing the same direction. Zillow's Market Temperature Index is 29 (Buyer's), Redfin shows 6.5 months of supply (Buyer's), and Realtor.com's Davidson County hotness score is 21.2 of 100 (Cool). The median sale price is $450,571, down 4.1% from a year earlier, and median days on market is 65."
+      "commentary": "Nashville is a buyer's market as of November 30, 2026, and Zillow, Redfin, and Realtor.com all point the same way. Zillow's Market Temperature Index is 29 (Buyer's), Redfin shows 6.5 months of supply, and Realtor.com rates Davidson County 21.2 of 100 (Cool). The median sale price is $450,571, down 4.1% from a year earlier, with a median of 65 days on market; Zillow's index has risen 4 points over three months."
     },
     "columbia": {
       "name": "Columbia",
@@ -467,7 +467,7 @@
           "threeMonthsAgo": 20
         }
       },
-      "commentary": "As of November 30, 2026, Columbia's market leans toward buyers, though the sources differ: Zillow's index of 34 reads Buyer's, Redfin's 5.0 months of supply reads Balanced, and Realtor.com's Maury County hotness of 36.3 reads Cool. Zillow's index moved up 14 points over three months, a heating trend. The median sale price was $367,858, up 5.3% from a year earlier."
+      "commentary": "As of November 30, 2026, Columbia's market leans toward buyers, though the sources do not fully agree: Zillow's index of 34 reads Buyer's, Redfin's 5.0 months of supply reads Balanced, and Realtor.com's Maury County hotness score of 36.3 reads Cool. Zillow's index has moved up 14 points over three months, and the median sale price of $367,858 is up 5.3% from a year earlier. Median days on market is 63."
     },
     "murfreesboro": {
       "name": "Murfreesboro",
@@ -530,7 +530,7 @@
           "threeMonthsAgo": 32
         }
       },
-      "commentary": "As of November 30, 2026, Murfreesboro's market leans toward buyers, based on rolling 3-month data. Zillow's Market Temperature Index is 28 (Buyer's) and Realtor.com's Rutherford County hotness score is 33.4 of 100 (Cool), but Redfin's 4.9 months of supply reads balanced, so the sources disagree. The trend is cooling, with Zillow's index down 4 points over three months."
+      "commentary": "As of November 30, 2026, Murfreesboro leans toward buyers, though the sources disagree noticeably. Zillow's Market Temperature Index is 28 (Buyer's) and Realtor.com rates Rutherford County cool at 33.4 of 100, while Redfin's months of supply is 4.9 (Balanced). The median sale price is $424,692, down 2.4% from a year earlier, and Zillow's index fell 4 points over three months."
     },
     "east-nashville": {
       "name": "East Nashville",
@@ -594,7 +594,7 @@
           "threeMonthsAgo": 34
         }
       },
-      "commentary": "East Nashville is rated a buyer's market as of November 30, 2026. Zillow's Market Temperature Index is 34 (Buyer's), Redfin shows 6.5 months of supply (Buyer's), and Realtor.com's Davidson County score is 21.2 of 100 (Cool), so the sources agree. Redfin data shows a median sale price of $574,698, down 0.9% from a year earlier, and a median of 60 days on market."
+      "commentary": "East Nashville is rated a buyer's market as of November 30, 2026, based on Zillow, Redfin, and Realtor.com, which all point the same direction. Zillow's index is 34 (Buyer's), Redfin shows 6.5 months of supply (Buyer's), and Realtor.com rates Davidson County as Cool at 21.2 of 100. Redfin data shows a median sale price of $574,698, down 0.9% from a year earlier, with a median of 60 days on market."
     },
     "donelson-hermitage": {
       "name": "Donelson–Hermitage",
@@ -658,7 +658,7 @@
           "threeMonthsAgo": 32
         }
       },
-      "commentary": "As of November 30, 2026, Donelson–Hermitage leans toward buyers, though the sources do not fully agree. Zillow's index of 32.5 reads Buyer's, Redfin's 5.4 months of supply reads Balanced, and Realtor.com's Davidson County hotness score of 21.2 reads Cool. Redfin shows a median sale price of $399,790, up 1.6% from a year earlier, and a median of 65 days on market."
+      "commentary": "Donelson–Hermitage leans toward buyers as of November 30, 2026, based on rolling 3-month figures. Zillow's Market Temperature Index of 32.5 reads buyer's and Realtor.com's Davidson County hotness score of 21.2 of 100 reads cool, while Redfin's 5.4 months of supply reads balanced. Redfin also shows a median sale price of $399,790, up 1.6% from a year earlier, with 65 median days on market."
     },
     "bellevue": {
       "name": "Bellevue",
@@ -722,10 +722,10 @@
           "threeMonthsAgo": 27
         }
       },
-      "commentary": "Bellevue is rated a buyer's market as of November 30, 2026, with Zillow's Market Temperature Index at 23 (strong buyer's), Redfin showing 7.1 months of supply, and Realtor.com's Davidson County hotness at 21.2 of 100 (cool). Redfin data shows a median sale price of $456,011, down 4.0% from a year earlier, with 69 median days on market and a 97.2% sale-to-list ratio. Zillow's index moved down 4 points over three months, a cooling trend."
+      "commentary": "Bellevue is rated a buyer's market as of November 30, 2026, and the trend is cooling. Zillow's Market Temperature Index is 23 (strong buyer's), down 4 points over three months, Redfin shows 7.1 months of supply, and Realtor.com rates Davidson County as cool at 21.2 of 100. Redfin data shows a median sale price of $456,011, down 4.0% from a year earlier, with a median of 69 days on market."
     }
   },
   "temperatureMethod": "Blended from up to three sources: Zillow's Market Temperature Index (55%), Redfin months of supply (30%) and Realtor.com county hotness (15%).",
-  "commentaryGenerated": "2026-12-08",
+  "commentaryGenerated": "2026-12-10",
   "commentaryModel": "claude-sonnet-5-5"
 }
