@@ -868,9 +868,9 @@
         "data",
         "columbia"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-12-11",
+      "slug": "columbia-tn-housing-market-update"
     },
     {
       "id": "t46",
