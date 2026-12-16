@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "status": {
   "fed": "ok: 14 items listed, 14 pages read, 4 quotes kept",
   "fhfa": "ok: 10 items listed, 10 pages read, 0 quotes kept",
@@ -7,6 +7,17 @@
   "treasury": "ok: 10 items listed, 10 pages read, 0 quotes kept"
  },
  "quotes": [
+  {
+   "id": "q5bd5517c",
+   "text": "Corporate bond and mortgage rate spreads have widened materially, and equity valuations in the tech sector have dropped, as investors appear to be reassessing expected returns on and risks to SI investment projects.",
+   "speaker": "Michelle W. Bowman",
+   "role": "Federal Reserve Vice Chair for Supervision",
+   "org": "Federal Reserve",
+   "kind": "speech",
+   "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+   "date": "2026-12-16"
+  },
   {
    "id": "qa9d703e2",
    "text": "I've seen affordable housing built by partnerships between tribal governments and local banks on the Flathead and Blackfeet Reservations in Montana.",
@@ -39,17 +50,6 @@
    "title": "Barr, Investing in America’s Underserved Communities",
    "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
    "date": "2026-11-18"
-  },
-  {
-   "id": "qf6a01e5d",
-   "text": "Corporate bond and mortgage rate spreads have widened, and equity valuations in the tech sector have dropped, as investors appear to be reassessing expected returns and the risks associated with increased external financing for AI investment projects.",
-   "speaker": "Michelle W. Bowman",
-   "role": "Federal Reserve Vice Chair for Supervision",
-   "org": "Federal Reserve",
-   "kind": "speech",
-   "title": "Bowman, The U.S. Economy and Considerations for Monetary Policy",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
-   "date": "2026-11-10"
   }
  ]
 }
