@@ -110,7 +110,7 @@ const tint = { blue: '', gold: 'gold', teal: 'teal', coral: 'coral' } as Record<
     <div class="sh center"><div><span class="kicker navy">Areas</span><h2>Explore the corridor</h2><p>Each city has its own guide with what to know, local resources and answers to common questions.</p></div></div>
     <div class="cities">
       {areas.map((a) => (
-        <a class={`city ${tint[a.tint]}`} href={`/areas/${a.slug}`}>
+        <a class={`city ${tint[a.tint]}`} href={`/${a.slug}`}>
           <div class="art"><picture><source type="image/webp" srcset={`/img/areas/${a.slug}.webp`} /><img src={`/img/areas/${a.slug}.jpg`} alt={`${a.name}, Tennessee`} width="800" height="600" loading="lazy" decoding="async" /></picture></div>
           <div class="t"><b>{a.name}</b><small>{a.blurb}</small></div>
         </a>

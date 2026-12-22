@@ -75,71 +75,6 @@
     ]
   },
   {
-    "id": "franklin",
-    "url": "/areas/franklin",
-    "label": "Franklin area guide",
-    "tags": [
-      "franklin",
-      "relocation"
-    ]
-  },
-  {
-    "id": "brentwood",
-    "url": "/areas/brentwood",
-    "label": "Brentwood area guide",
-    "tags": [
-      "brentwood",
-      "relocation"
-    ]
-  },
-  {
-    "id": "spring-hill",
-    "url": "/areas/spring-hill",
-    "label": "Spring Hill area guide",
-    "tags": [
-      "spring hill",
-      "relocation",
-      "new construction"
-    ]
-  },
-  {
-    "id": "thompsons-station",
-    "url": "/areas/thompsons-station",
-    "label": "Thompson's Station area guide",
-    "tags": [
-      "thompsons station",
-      "relocation",
-      "new construction"
-    ]
-  },
-  {
-    "id": "nolensville",
-    "url": "/areas/nolensville",
-    "label": "Nolensville area guide",
-    "tags": [
-      "nolensville",
-      "relocation"
-    ]
-  },
-  {
-    "id": "columbia",
-    "url": "/areas/columbia",
-    "label": "Columbia area guide",
-    "tags": [
-      "columbia",
-      "relocation"
-    ]
-  },
-  {
-    "id": "murfreesboro",
-    "url": "/areas/murfreesboro",
-    "label": "Murfreesboro area guide",
-    "tags": [
-      "murfreesboro",
-      "relocation"
-    ]
-  },
-  {
     "id": "blog",
     "url": "/blog",
     "label": "The blog",
@@ -322,7 +257,7 @@
   },
   {
     "id": "brentwood-housing-market",
-    "url": "/brentwood/housing-market",
+    "url": "/brentwood#housing-market",
     "label": "Brentwood housing market data",
     "tags": [
       "brentwood",
@@ -334,7 +269,7 @@
   },
   {
     "id": "brentwood-home-prices",
-    "url": "/brentwood/home-prices",
+    "url": "/brentwood#home-prices",
     "label": "Brentwood home prices",
     "tags": [
       "brentwood",
@@ -345,7 +280,7 @@
   },
   {
     "id": "brentwood-neighborhoods",
-    "url": "/brentwood/neighborhoods",
+    "url": "/brentwood#neighborhoods",
     "label": "Brentwood ZIP codes and Census numbers",
     "tags": [
       "brentwood",
@@ -385,7 +320,7 @@
   },
   {
     "id": "brentwood-cost-of-living",
-    "url": "/brentwood/cost-of-living",
+    "url": "/brentwood#cost-of-living",
     "label": "Brentwood cost of living",
     "tags": [
       "brentwood",
@@ -486,7 +421,7 @@
   },
   {
     "id": "spring-hill-housing-market",
-    "url": "/spring-hill/housing-market",
+    "url": "/spring-hill#housing-market",
     "label": "Spring Hill housing market data",
     "tags": [
       "spring hill",
@@ -498,7 +433,7 @@
   },
   {
     "id": "spring-hill-home-prices",
-    "url": "/spring-hill/home-prices",
+    "url": "/spring-hill#home-prices",
     "label": "Spring Hill home prices",
     "tags": [
       "spring hill",
@@ -509,7 +444,7 @@
   },
   {
     "id": "spring-hill-neighborhoods",
-    "url": "/spring-hill/neighborhoods",
+    "url": "/spring-hill#neighborhoods",
     "label": "Spring Hill ZIP codes and Census numbers",
     "tags": [
       "spring hill",
@@ -549,7 +484,7 @@
   },
   {
     "id": "spring-hill-cost-of-living",
-    "url": "/spring-hill/cost-of-living",
+    "url": "/spring-hill#cost-of-living",
     "label": "Spring Hill cost of living",
     "tags": [
       "spring hill",
@@ -650,7 +585,7 @@
   },
   {
     "id": "thompsons-station-housing-market",
-    "url": "/thompsons-station/housing-market",
+    "url": "/thompsons-station#housing-market",
     "label": "Thompson's Station housing market data",
     "tags": [
       "thompsons station",
@@ -662,7 +597,7 @@
   },
   {
     "id": "thompsons-station-home-prices",
-    "url": "/thompsons-station/home-prices",
+    "url": "/thompsons-station#home-prices",
     "label": "Thompson's Station home prices",
     "tags": [
       "thompsons station",
@@ -673,7 +608,7 @@
   },
   {
     "id": "thompsons-station-neighborhoods",
-    "url": "/thompsons-station/neighborhoods",
+    "url": "/thompsons-station#neighborhoods",
     "label": "Thompson's Station ZIP codes and Census numbers",
     "tags": [
       "thompsons station",
@@ -713,7 +648,7 @@
   },
   {
     "id": "thompsons-station-cost-of-living",
-    "url": "/thompsons-station/cost-of-living",
+    "url": "/thompsons-station#cost-of-living",
     "label": "Thompson's Station cost of living",
     "tags": [
       "thompsons station",
@@ -814,7 +749,7 @@
   },
   {
     "id": "nolensville-housing-market",
-    "url": "/nolensville/housing-market",
+    "url": "/nolensville#housing-market",
     "label": "Nolensville housing market data",
     "tags": [
       "nolensville",
@@ -826,7 +761,7 @@
   },
   {
     "id": "nolensville-home-prices",
-    "url": "/nolensville/home-prices",
+    "url": "/nolensville#home-prices",
     "label": "Nolensville home prices",
     "tags": [
       "nolensville",
@@ -837,7 +772,7 @@
   },
   {
     "id": "nolensville-neighborhoods",
-    "url": "/nolensville/neighborhoods",
+    "url": "/nolensville#neighborhoods",
     "label": "Nolensville ZIP codes and Census numbers",
     "tags": [
       "nolensville",
@@ -877,7 +812,7 @@
   },
   {
     "id": "nolensville-cost-of-living",
-    "url": "/nolensville/cost-of-living",
+    "url": "/nolensville#cost-of-living",
     "label": "Nolensville cost of living",
     "tags": [
       "nolensville",
@@ -978,7 +913,7 @@
   },
   {
     "id": "columbia-housing-market",
-    "url": "/columbia/housing-market",
+    "url": "/columbia#housing-market",
     "label": "Columbia housing market data",
     "tags": [
       "columbia",
@@ -990,7 +925,7 @@
   },
   {
     "id": "columbia-home-prices",
-    "url": "/columbia/home-prices",
+    "url": "/columbia#home-prices",
     "label": "Columbia home prices",
     "tags": [
       "columbia",
@@ -1001,7 +936,7 @@
   },
   {
     "id": "columbia-neighborhoods",
-    "url": "/columbia/neighborhoods",
+    "url": "/columbia#neighborhoods",
     "label": "Columbia ZIP codes and Census numbers",
     "tags": [
       "columbia",
@@ -1041,7 +976,7 @@
   },
   {
     "id": "columbia-cost-of-living",
-    "url": "/columbia/cost-of-living",
+    "url": "/columbia#cost-of-living",
     "label": "Columbia cost of living",
     "tags": [
       "columbia",
@@ -1142,7 +1077,7 @@
   },
   {
     "id": "murfreesboro-housing-market",
-    "url": "/murfreesboro/housing-market",
+    "url": "/murfreesboro#housing-market",
     "label": "Murfreesboro housing market data",
     "tags": [
       "murfreesboro",
@@ -1154,7 +1089,7 @@
   },
   {
     "id": "murfreesboro-home-prices",
-    "url": "/murfreesboro/home-prices",
+    "url": "/murfreesboro#home-prices",
     "label": "Murfreesboro home prices",
     "tags": [
       "murfreesboro",
@@ -1165,7 +1100,7 @@
   },
   {
     "id": "murfreesboro-neighborhoods",
-    "url": "/murfreesboro/neighborhoods",
+    "url": "/murfreesboro#neighborhoods",
     "label": "Murfreesboro ZIP codes and Census numbers",
     "tags": [
       "murfreesboro",
@@ -1205,7 +1140,7 @@
   },
   {
     "id": "murfreesboro-cost-of-living",
-    "url": "/murfreesboro/cost-of-living",
+    "url": "/murfreesboro#cost-of-living",
     "label": "Murfreesboro cost of living",
     "tags": [
       "murfreesboro",
@@ -1306,7 +1241,7 @@
   },
   {
     "id": "nashville-housing-market",
-    "url": "/nashville/housing-market",
+    "url": "/nashville#housing-market",
     "label": "Nashville housing market data",
     "tags": [
       "nashville",
@@ -1318,7 +1253,7 @@
   },
   {
     "id": "nashville-home-prices",
-    "url": "/nashville/home-prices",
+    "url": "/nashville#home-prices",
     "label": "Nashville home prices",
     "tags": [
       "nashville",
@@ -1329,7 +1264,7 @@
   },
   {
     "id": "nashville-neighborhoods",
-    "url": "/nashville/neighborhoods",
+    "url": "/nashville#neighborhoods",
     "label": "Nashville ZIP codes and Census numbers",
     "tags": [
       "nashville",
@@ -1369,7 +1304,7 @@
   },
   {
     "id": "nashville-cost-of-living",
-    "url": "/nashville/cost-of-living",
+    "url": "/nashville#cost-of-living",
     "label": "Nashville cost of living",
     "tags": [
       "nashville",

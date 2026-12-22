@@ -2,7 +2,7 @@
 // "Local guides" block for blog posts and market updates: links to the city guide pages a post is about.
 // Picked automatically from the post's own words, so every existing and future post gets it. Only approved (indexable) guide pages are linked.
 import { guideCities } from '../data/guide-cities.ts';
-import { pagesFor } from '../data/guide-pages.ts';
+import { guideLinks } from '../data/guide-pages.ts';
 import { isIndexable, guideCitySlugs } from '../data/franklin-guide.ts';
 const { title = '', description = '', body = '' } = Astro.props;
 const head = `${title} ${description}`.toLowerCase();
@@ -29,7 +29,7 @@ const wanted = TOPICS
   .map((t) => ({ key: t.key, n: (text.match(new RegExp(t.re.source, 'g')) || []).length + (t.re.test(head) ? 3 : 0) }))
   .filter((t) => t.n >= 2).sort((x, y) => y.n - x.n).slice(0, 3).map((t) => t.key);
 const rows = cities.map((c) => {
-  const pages = pagesFor(c.slug).filter((p) => isIndexable(c.slug, p.slug));
+  const pages = guideLinks(c.slug).filter((p) => p.folded || isIndexable(c.slug, p.slug));
   const picked = (wanted.length ? wanted : ['housing-market']).map((k) => pages.find((p) => p.key === k)).filter(Boolean).slice(0, 3);
   if (!picked.length) { const hm = pages.find((p) => p.key === 'housing-market'); if (hm) picked.push(hm); }
   return { slug: c.slug, name: guideCities[c.slug].name, picked };
@@ -41,7 +41,7 @@ const rows = cities.map((c) => {
     {rows.map((r) => (
       <p>
         <a class="gl-hub" href={`/${r.slug}`}>{r.name} real estate guide</a>
-        {r.picked.map((p: any) => <><span aria-hidden="true"> · </span><a href={`/${r.slug}/${p.slug}`}>{p.label}</a></>)}
+        {r.picked.map((p: any) => <><span aria-hidden="true"> · </span><a href={p.href}>{p.label}</a></>)}
       </p>
     ))}
   </section>

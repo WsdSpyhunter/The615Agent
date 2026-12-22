@@ -18,8 +18,17 @@ const KEYS: { key: string; slug: (c: string) => string; label: (n: string) => st
   { key: 'luxury-homes', slug: () => 'luxury-homes', label: () => 'Homes $1M and up' },
 ];
 
+// Pages folded into a city's main page (Dec 2026). Their wording was nearly the same from city to city, so for every city except
+// the ones in FULL_GUIDE the content is now a section of /<city>, and the old address redirects there. Section ids match the slugs.
+// To bring separate pages back for a city, add it to FULL_GUIDE.
+const FOLDED = ['housing-market', 'home-prices', 'neighborhoods', 'cost-of-living'];
+const FULL_GUIDE = ['franklin'];
+const isFolded = (city: string, key: string) => FOLDED.includes(key) && !FULL_GUIDE.includes(city);
+export const hasFullGuide = (city: string) => FULL_GUIDE.includes(city);
+
 export interface GuidePage { key: string; slug: string; label: string; peer?: string }
-export function pagesFor(citySlug: string): GuidePage[] {
+// Every topic for a city, including the folded ones.
+function allFor(citySlug: string): GuidePage[] {
   const city = guideCities[citySlug];
   const out: GuidePage[] = [];
   for (const k of KEYS) {
@@ -29,3 +38,13 @@ export function pagesFor(citySlug: string): GuidePage[] {
   }
   return out;
 }
+// The separate pages a city has.
+export const pagesFor = (citySlug: string): GuidePage[] => allFor(citySlug).filter((p) => !isFolded(citySlug, p.key));
+// Every topic with the address to link to: its own page, or its section of the city's main page.
+export const guideLinks = (citySlug: string): (GuidePage & { href: string; folded: boolean })[] =>
+  allFor(citySlug).map((p) => { const folded = isFolded(citySlug, p.key); return { ...p, folded, href: folded ? `/${citySlug}#${p.slug}` : `/${citySlug}/${p.slug}` }; });
+// Old address -> new address, for the redirects and for links in older blog posts. The /areas pages were merged into the city pages too.
+export const movedPages: Record<string, string> = Object.fromEntries([
+  ...['franklin', 'brentwood', 'spring-hill', 'thompsons-station', 'nolensville', 'columbia', 'murfreesboro'].map((c) => [`/areas/${c}`, `/${c}/`]),
+  ...Object.keys(guideCities).filter((c) => guideCities[c].enabled).flatMap((c) => allFor(c).filter((p) => isFolded(c, p.key)).map((p) => [`/${c}/${p.slug}`, `/${c}/#${p.slug}`])),
+]);

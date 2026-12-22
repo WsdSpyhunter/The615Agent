@@ -8,12 +8,13 @@ interface Props { city: { slug: string; name: string }; title: string; descripti
 const { city, title, description, h1, lead, slug = '', label = '', updated, schema = [] } = Astro.props;
 const guideName = `${city.name} Real Estate Guide`;
 const pages = livePagesFor(city.slug);
+const counties = ({ 'spring-hill': ['Williamson', 'Maury'], columbia: ['Maury'], murfreesboro: ['Rutherford'], nashville: ['Davidson'] } as Record<string, string[]>)[city.slug] ?? ['Williamson'];
 const url = `${site.url}/${city.slug}${slug ? '/' + slug : ''}`;
 const crumbs = [{ name: 'Home', url: site.url + '/' }, { name: guideName, url: `${site.url}/${city.slug}` }, ...(slug ? [{ name: label, url }] : [])];
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) };
 const page = { '@context': 'https://schema.org', '@type': slug ? 'Article' : 'CollectionPage', '@id': url + '#page', headline: h1.replace(/<[^>]+>/g, ''), description, url, inLanguage: 'en-US', dateModified: updated, datePublished: updated,
   author: { '@type': 'Person', name: site.agent, jobTitle: 'REALTOR®', url: `${site.url}/about`, worksFor: { '@type': 'Organization', name: site.brokerage }, identifier: site.license },
-  publisher: { '@id': `${site.url}/#agent` }, about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: 'Williamson County, Tennessee' } },
+  publisher: { '@id': `${site.url}/#agent` }, about: { '@type': 'City', name: city.name, containedInPlace: counties.map((name) => ({ '@type': 'AdministrativeArea', name: `${name} County, Tennessee` })) },
   isPartOf: { '@type': 'WebSite', name: site.name, url: site.url }, image: `${site.url}/img/skyline-night-1600.jpg` };
 ---
 <Layout title={title} description={description} noindex={!isSearchable(city.slug, slug)} schema={[page, breadcrumb, ...schema]}>
@@ -26,7 +27,7 @@ const page = { '@context': 'https://schema.org', '@type': slug ? 'Article' : 'Co
     </PageHeader>
     <nav class="fg-ring" aria-label={`${city.name} guide pages`}><div class="wrap">
       <a href={`/${city.slug}`} aria-current={!slug ? 'page' : undefined}>Guide home</a>
-      {pages.map((p) => <a href={`/${city.slug}/${p.slug}`} aria-current={slug === p.slug ? 'page' : undefined}>{p.label}</a>)}
+      {pages.map((p) => <a href={p.href} aria-current={slug === p.slug ? 'page' : undefined}>{p.label}</a>)}
     </div></nav>
     <slot />
   </div>

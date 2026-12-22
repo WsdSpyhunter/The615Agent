@@ -1,12 +1,21 @@
 ---
+// A city's main page: /<city>. It holds the local facts that used to be on /areas/<city>, and (for every city except those with a
+// full guide, see guide-pages.ts) the housing market, home prices, cost of living and ZIP code sections that used to be separate pages.
 import GuideLayout from "../layouts/GuideLayout.astro";
-import AuthorCard from "../components/AuthorCard.astro";
-import RelatedPosts from "../components/RelatedPosts.astro";
-import { pagesFor } from "../data/guide-pages";
-import { M, usd, dateLong, signed } from "../lib-guide";
+import ColorBar from "../components/ColorBar.astro";
+import MarketTemperature from "../components/MarketTemperature.astro";
+import FromScott from "../components/FromScott.astro";
+import GuideClose from "../components/GuideClose.astro";
+import content from "../data/areas.json";
+import { areas, site } from "../site.config";
+import { pagesFor, hasFullGuide } from "../data/guide-pages";
+import { M, H, C, usd, num, dateLong, monthShort, signed, word, chart } from "../lib-guide";
 const { city } = Astro.props;
 const CN = city.name, CS = city.slug;
-const f = M.cities[CS];
+const f = M.cities[CS], cf = C.cities[CS], when = dateLong(f.asOf), monS = monthShort(f.asOf);
+const full = hasFullGuide(CS);
+const local = (content as any)[CS]; // Nashville has no local write-up yet
+const others = areas.filter((x) => x.slug !== CS);
 const live = pagesFor(CS);
 const PN = (peer: string) => M.cities[peer].name;
 const blurb = (p: any): string => ({
@@ -21,17 +30,148 @@ const blurb = (p: any): string => ({
   'new-construction': `How much of ${CN}'s housing was built recently, next to nearby cities.`,
   'older-homes': `How much of ${CN}'s housing is older, and what buyers commonly check.`,
   'luxury-homes': `How many ${CN} homes are valued at $1 million or more, from Census and Redfin.`,
-  'neighborhoods': city.zipLead ? city.zipLead : city.zips.length > 1 ? `The ${['', 'one', 'two', 'three', 'four', 'five'][city.zips.length] || city.zips.length} ${CN} ZIP codes side by side, with Census numbers and no rankings.` : `The main ${CN} ZIP code, with Census numbers and no rankings.`,
+  'neighborhoods': `The ${CN} ZIP codes side by side, with Census numbers and no rankings.`,
   'buying': `The steps to buy a home in ${CN}, from pre-approval to closing, with today's local numbers.`,
 } as Record<string, string>)[p.key] ?? '';
+
+// Market sections
+const t = f.temperature;
+const hist = H.cities[CS].months;
+const at = (back: number) => hist.find((m: any) => m.m === `${+f.asOf.slice(0, 4) - back}${f.asOf.slice(4, 7)}`);
+const years = [0, 1, 2, 3].map((b) => ({ l: monthShort(`${+f.asOf.slice(0, 4) - b}${f.asOf.slice(4)}`), d: at(b) })).filter((x) => x.d);
+const charts = [
+  { title: 'Median sale price', now: usd(f.medianPrice), c: chart(hist.map((m: any) => m.price), '#1473E6') },
+  { title: 'Days on market', now: `${f.dom} days`, c: chart(hist.map((m: any) => m.dom), '#E58A12') },
+  { title: 'Price per square foot', now: `$${Math.round(f.ppsf)}`, c: chart(hist.map((m: any) => m.ppsf), '#14A88F') },
+];
+const rate = M.mortgageRate30;
+const r = rate / 1200, loan = f.medianPrice * 0.8;
+const pay = Math.round((loan * r) / (1 - Math.pow(1 + r, -360)));
+const zips: string[] = city.zips;
+const zipList = zips.length > 1 ? zips.slice(0, -1).join(', ') + ' and ' + zips[zips.length - 1] : zips[0];
+const zipIntro = city.zipNote ? 'These are the ZIP codes in Davidson County that have at least 10,000 residents, in numeric order.' : `${CN} street addresses mainly use ZIP code${zips.length > 1 ? 's' : ''} ${zipList}.`;
+
+const faq: { q: string; a: string }[] = [
+  ...(local?.faq ?? []),
+  ...(full ? [] : [
+    { q: `Is ${CN}, TN a buyer’s or seller’s market?`, a: `As of ${when}, our rating for ${CN} is “${t.label.toLowerCase()},” with ${f.monthsSupply} months of supply. The rating blends Redfin, Zillow and Realtor.com data, and the sources do not always agree. It describes recent sales and is not a forecast.` },
+    { q: `What is the median home price in ${CN}, TN?`, a: `The median sale price was ${usd(f.medianPrice)} for the three months ending ${when}, ${word(f.yoy)} ${Math.abs(f.yoy).toFixed(1)}% from a year earlier (source: Redfin Data Center).` },
+  ]),
+];
+const schema = [
+  ...(faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
+  ...(full ? [] : [{ '@context': 'https://schema.org', '@type': 'Dataset', name: `${CN}, Tennessee housing market statistics`, description: `Median sale price, price per square foot, days on market, sale-to-list ratio, inventory and months of supply for ${CN}, TN, as rolling 3-month figures.`,
+    url: `${site.url}/${CS}`, creator: { '@type': 'Organization', name: 'Redfin', url: 'https://www.redfin.com/news/data-center/' }, publisher: { '@type': 'Organization', name: site.name, url: site.url }, isAccessibleForFree: true,
+    temporalCoverage: `${hist[0].m}/${f.asOf.slice(0, 7)}`, spatialCoverage: { '@type': 'Place', name: `${CN}, Tennessee` }, dateModified: f.asOf, license: 'https://www.redfin.com/news/data-center/', variableMeasured: ['Median sale price', 'Median sale price per square foot', 'Median days on market', 'Average sale-to-list ratio', 'Inventory', 'Months of supply'] }]),
+];
 ---
-<GuideLayout city={city} title={`${CN} TN Real Estate Guide: Market, Prices and Moving`} description={`A local guide to ${CN}, Tennessee real estate by Scott Davis, REALTOR®: median price ${usd(f.medianPrice)}, taxes and moving info, all sourced and dated.`} h1={`${CN}, TN <em>real estate guide</em>`} lead={`A local, data-backed guide to buying or selling a home in ${CN}, Tennessee. Every number is sourced and dated, and it is updated automatically.`} updated={M.asOf}>
+<GuideLayout city={city} title={`${CN} TN Real Estate Guide: Market, Prices and Moving`} description={`A local guide to ${CN}, Tennessee real estate by Scott Davis, REALTOR®: median price ${usd(f.medianPrice)}, taxes and moving info, all sourced and dated.`} h1={`${CN}, TN <em>real estate guide</em>`} lead={`A local, data-backed guide to buying or selling a home in ${CN}, Tennessee. Every number is sourced and dated, and it is updated automatically.`} updated={M.asOf} schema={schema}>
   <section class="s"><div class="wrap">
     <div class="sh"><div><span class="kicker navy">Start here</span><h2>{CN} at a glance</h2></div></div>
-    <p class="answer">As of {dateLong(f.asOf)}, the median sale price in {CN}, Tennessee was {usd(f.medianPrice)} ({signed(f.yoy)} from a year earlier), with homes selling in a median of {f.dom} days (source: Redfin Data Center). {city.hubFact}</p>
+    <p class="answer">As of {when}, the median sale price in {CN}, Tennessee was {usd(f.medianPrice)} ({signed(f.yoy)} from a year earlier), with homes selling in a median of {f.dom} days (source: Redfin Data Center). {city.hubFact}</p>
     <div class="linkgrid">
       {live.map((p) => <a href={`/${CS}/${p.slug}`}><b>{p.label}</b><small>{blurb(p)}</small></a>)}
     </div>
   </div></section>
-  <section class="s band"><div class="wrap"><RelatedPosts name={CN} /><AuthorCard /></div></section>
+  <ColorBar rev />
+  {local && (
+    <section class="s band" id="about"><div class="wrap two area">
+      <div class="prose">
+        <figure class="herofig"><picture><source type="image/webp" srcset={`/img/areas/${CS}.webp`} /><img src={`/img/areas/${CS}.jpg`} alt={`${CN}, Tennessee`} width="800" height="600" loading="lazy" decoding="async" /></picture></figure>
+        <h2>Moving to {CN}</h2>
+        {local.intro.map((p: string) => <p>{p}</p>)}
+        <h2>Good to know</h2>
+        <ul>{local.goodToKnow.map((g: string) => <li>{g}</li>)}</ul>
+      </div>
+      <aside>
+        <div class="card t1" style="margin-bottom:18px">
+          <h3>Helpful links</h3>
+          <ul class="reslist">{local.links.map((l: any) => <li><a href={l.url} target="_blank" rel="noopener"><b>{l.name} ↗</b></a></li>)}</ul>
+        </div>
+      </aside>
+    </div></section>
+  )}
+  {local && <ColorBar />}
+  <FromScott city={city} page="index" />
+  <section class="s" id={full ? 'market' : 'housing-market'}><div class="wrap">
+    <div class="sh"><div><span class="kicker navy">Market · data through {when}</span><h2>{full ? 'Market temperature' : `${CN} housing market`}</h2></div></div>
+    {!full && (<>
+      <p class="answer">Homes in {CN} sold for an average of {f.saleToList.toFixed(1)}% of list price. With {f.monthsSupply} months of supply and {num(f.inventory)} homes for sale, our blended rating is “{t.label.toLowerCase()}.”</p>
+      <div class="stats" style="margin-bottom:22px">
+        <div class="stat"><span>Median sale price</span><b>{usd(f.medianPrice)}</b><small>{signed(f.yoy)} vs. a year earlier</small></div>
+        <div class="stat"><span>Days on market</span><b>{f.dom}</b><small>median</small></div>
+        <div class="stat"><span>Sale-to-list</span><b>{f.saleToList.toFixed(1)}%</b><small>average</small></div>
+        <div class="stat"><span>Months of supply</span><b>{f.monthsSupply}</b><small>{t.label}</small></div>
+        <div class="stat"><span>Homes for sale</span><b>{num(f.inventory)}</b><small>at period end</small></div>
+        <div class="stat"><span>Price per sq ft</span><b>${Math.round(f.ppsf)}</b><small>{signed(f.ppsfYoy)} vs. a year earlier</small></div>
+      </div>
+    </>)}
+    <MarketTemperature city={CS} selector={false} title={false} />
+    <p class="sources">Sources: <a href="https://www.redfin.com/news/data-center/" rel="noopener" target="_blank">Redfin Data Center</a> (rolling 3-month figures ending {when}); the rating also blends <a href="https://www.zillow.com/research/data/" rel="noopener" target="_blank">Zillow</a> and <a href="https://www.realtor.com/research/data/" rel="noopener" target="_blank">Realtor.com</a> data. It describes recent sales and is not a forecast. <a href="/market-data">See all cities</a>.</p>
+  </div></section>
+  {!full && (<>
+    <ColorBar rev />
+    <section class="s band" id="home-prices"><div class="wrap">
+      <div class="sh"><div><span class="kicker navy">Three years</span><h2>{CN} home prices</h2></div></div>
+      <div class="grid3">
+        {charts.map((c) => c.c && (
+          <figure class="chartcard" style="margin:0"><h3>{c.title}</h3><div class="note">Now: {c.now}</div>
+            <svg viewBox="0 0 560 150" role="img" aria-label={`${CN} ${c.title.toLowerCase()}, ${monthShort(hist[0].m + '-01')} to ${monS}. Now ${c.now}.`}><path d={c.c.area} fill={c.c.color} opacity=".12" /><path d={c.c.line} fill="none" stroke={c.c.color} stroke-width="3" stroke-linejoin="round" /><circle cx={c.c.cx} cy={c.c.cy} r="5" fill={c.c.color} /></svg>
+          </figure>
+        ))}
+      </div>
+      <div class="tablewrap" style="margin-top:22px"><table class="data">
+        <caption>{CN}, TN, same period each year (Redfin, rolling 3-month figures)</caption>
+        <thead><tr><th>Period ending</th><th>Median price</th><th>Price / sq ft</th><th>Days on market</th></tr></thead>
+        <tbody>{years.map((y) => <tr><td>{y.l}</td><td>{y.d.price != null ? usd(y.d.price) : '—'}</td><td>{y.d.ppsf != null ? '$' + Math.round(y.d.ppsf) : '—'}</td><td>{y.d.dom ?? '—'}</td></tr>)}</tbody>
+      </table></div>
+      <p class="sources" style="margin-top:12px">Sample payment: with 20% down on {usd(f.medianPrice)} and a 30-year fixed rate of {rate}% (Freddie Mac average, week of {dateLong(M.mortgageRateAsOf)}, via <a href="https://fred.stlouisfed.org/series/MORTGAGE30US" rel="noopener" target="_blank">FRED</a>), principal and interest would be about {usd(pay)} a month. It excludes property taxes, insurance and mortgage insurance, and it is not a loan quote. Try your own numbers in the <a href="/mortgage-calculator">mortgage calculator</a>.</p>
+    </div></section>
+    <ColorBar />
+    <section class="s" id="cost-of-living"><div class="wrap">
+      <div class="sh"><div><span class="kicker navy">Census data {C.vintage}</span><h2>{CN} cost of living</h2></div></div>
+      <div class="stats">
+        <div class="stat"><span>Median household income</span><b>{usd(cf.medianHouseholdIncome)}</b><small>2024 dollars</small></div>
+        <div class="stat"><span>Median rent</span><b>{usd(cf.medianGrossRent)}</b><small>per month</small></div>
+        <div class="stat"><span>Median home value</span><b>{usd(cf.medianHomeValue)}</b><small>owner estimate</small></div>
+      </div>
+      <p class="sources" style="margin-top:12px">Source: <a href="https://www.census.gov/programs-surveys/acs" rel="noopener" target="_blank">U.S. Census Bureau, American Community Survey</a> (5-year estimates, 2020-2024). Home value is the owner's own estimate, so it differs from Redfin's sale prices. See also <a href={`/${CS}/property-taxes`}>{CN} property taxes</a>.</p>
+    </div></section>
+    <ColorBar rev />
+    <section class="s band" id="neighborhoods"><div class="wrap">
+      <div class="sh"><div><span class="kicker navy">Numbers only, no rankings</span><h2>{CN} ZIP code{zips.length > 1 ? 's' : ''}</h2></div></div>
+      <p class="answer">{zipIntro} ZIP codes follow postal routes and do not match city limits exactly.</p>
+      <div class="tablewrap"><table class="data">
+        <caption>ZIP Code Tabulation Areas (Census, 2020-2024)</caption>
+        <thead><tr><th>ZIP code</th><th>Population</th><th>Median rent</th><th>Median home value</th><th>Owner-occupied</th><th>Average commute (minutes)</th></tr></thead>
+        <tbody>{zips.map((z) => <tr><td>{z}</td><td>{num(C.zips[z].population)}</td><td>{usd(C.zips[z].medianGrossRent)}</td><td>{usd(C.zips[z].medianHomeValue)}</td><td>{C.zips[z].ownerOccupiedPct}%</td><td>{C.zips[z].meanCommuteMinutes}</td></tr>)}</tbody>
+      </table></div>
+      <p class="sources" style="margin-top:12px">Estimates have margins of error. School assignment and taxes depend on the exact address, so verify them for any home you are serious about. I do not rank neighborhoods or steer buyers toward or away from any area. Read more on the <a href="/fair-housing">fair housing</a> page.</p>
+    </div></section>
+  </>)}
+  <ColorBar />
+  {faq.length > 0 && (
+    <section class="s"><div class="wrap">
+      <div class="sh"><div><span class="kicker navy">Common questions</span><h2>{CN} FAQ</h2></div></div>
+      <div class="faq">{faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
+      <p class="sources" style="margin-top:14px">This page is general information, not legal, tax, lending or financial advice. Equal Housing Opportunity.</p>
+    </div></section>
+  )}
+  <section class="s band"><div class="wrap">
+    <div class="sh center"><div><span class="kicker navy">Nearby</span><h2>Other areas</h2></div></div>
+    <div class="cities centered">
+      {others.map((o) => <a class="city" href={`/${o.slug}`}><div class="t"><b>{o.name}</b><small>{o.blurb}</small></div></a>)}
+    </div>
+  </div></section>
+  <GuideClose name={CN} />
 </GuideLayout>
+<style is:global>
+  .cities.centered{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .cities.centered .city{flex:0 0 calc((100% - 70px) / 6);text-align:center}
+  @media(max-width:1100px){.cities.centered .city{flex-basis:calc((100% - 42px) / 4)}}
+  @media(max-width:820px){.cities.centered .city{flex-basis:calc((100% - 28px) / 3)}}
+  @media(max-width:620px){.cities.centered .city{flex-basis:calc((100% - 14px) / 2)}}
+  .sh.center .kicker{display:block}
+  /* Box titles are centered in their boxes (keep this on every city page) */
+  .area aside .card>h3,.area aside .card>p{text-align:center}
+</style>

@@ -1,5 +1,5 @@
 ---
-import { site, areas, nav } from '../site.config';
+import { site, nav } from '../site.config';
 import ColorBar from './ColorBar.astro';
 import { enabledCities } from '../data/guide-cities';
 const year = new Date().getFullYear();
@@ -33,7 +33,6 @@ const year = new Date().getFullYear();
         <h3>Areas</h3>
         <div class="flinks">
           {enabledCities.map((c) => <a href={`/${c.slug}`}>{c.name} Real Estate Guide</a>)}
-          {areas.map((a) => <a href={`/areas/${a.slug}`}>{a.name}</a>)}
         </div>
       </div>
       <div>

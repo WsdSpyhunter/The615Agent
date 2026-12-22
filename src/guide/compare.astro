@@ -75,7 +75,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     <p class="sources" style="margin-top:14px">This page is general information, not legal, tax, lending or financial advice. I do not rank cities or neighborhoods and do not steer buyers toward or away from any place. Equal Housing Opportunity.</p>
     <div class="linkgrid" style="margin-top:18px">
       <a href={`/${CS}/housing-market`}><b>{CN} housing market</b><small>Prices, days on market and supply.</small></a>
-      {areas.some((a) => a.slug === peer) && <a href={`/areas/${peer}`}><b>{PN} area page</b><small>Helpful local links and answers.</small></a>}
+      {areas.some((a) => a.slug === peer) && <a href={`/${peer}#about`}><b>About {PN}</b><small>Helpful local links and answers.</small></a>}
       <a href={`/${CS}/cost-of-living`}><b>{CN} cost of living</b><small>Income, rent and home value.</small></a>
     </div>
   </div></section>

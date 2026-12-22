@@ -6,14 +6,13 @@ import ColorBar from '../components/ColorBar.astro';
 import MarketTemperature from '../components/MarketTemperature.astro';
 import AuthorCard from '../components/AuthorCard.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
-import { site, areas } from '../site.config';
+import { site } from '../site.config';
 import { enabledCities } from '../data/guide-cities';
 import { M, H, usd, dateLong, monthYear, monthShort, signed, word, chart } from '../lib-guide';
 
 const f = M.cities[CS], hist = H.cities[CS].months;
 const asOf = f.asOf, when = dateLong(asOf), mon = monthYear(asOf), monS = monthShort(asOf);
 const t = f.temperature;
-const tiltTxt = t.tilt === 'sellers' ? ', leaning toward sellers' : t.tilt === 'buyers' ? ', leaning toward buyers' : '';
 const yearAgo = hist.find((m: any) => m.m === `${+asOf.slice(0, 4) - 1}${asOf.slice(4, 7)}`);
 const series = (k: string) => hist.map((m: any) => m[k]);
 const charts = [
@@ -25,9 +24,9 @@ const rows = hist.slice(-12).reverse();
 const peers = city.peers.map((s: string) => ({ s, n: M.cities[s].name, d: M.cities[s] }));
 const title = `${CN} TN Housing Market ${asOf.slice(0, 4)}: Median Home Price, Days on Market`;
 const description = `${CN}, TN median sale price ${usd(f.medianPrice)} (${signed(f.yoy)} vs. a year earlier), ${f.dom} days on market, ${f.monthsSupply} months of supply. Redfin data through ${monS}.`;
-const answer = `As of ${when}, the median sale price in ${CN}, Tennessee was ${usd(f.medianPrice)}, ${word(f.yoy)} ${Math.abs(f.yoy).toFixed(1)}% from a year earlier. Homes took a median of ${f.dom} days to sell and sold for an average of ${f.saleToList.toFixed(1)}% of list price. With ${f.monthsSupply} months of supply and ${f.inventory} homes for sale, our blended rating is a ${t.label.toLowerCase()}${tiltTxt}.`;
+const answer = `As of ${when}, the median sale price in ${CN}, Tennessee was ${usd(f.medianPrice)}, ${word(f.yoy)} ${Math.abs(f.yoy).toFixed(1)}% from a year earlier. Homes took a median of ${f.dom} days to sell and sold for an average of ${f.saleToList.toFixed(1)}% of list price. With ${f.monthsSupply} months of supply and ${f.inventory} homes for sale, our blended rating is “${t.label.toLowerCase()}.”`;
 const faq = [
-  { q: `Is ${CN}, TN a buyer’s or seller’s market?`, a: `As of ${when}, we rate ${CN} a ${t.label.toLowerCase()}${tiltTxt}, with the trend ${t.trend?.direction ?? 'steady'}. The rating blends Zillow’s Market Temperature Index, Redfin’s months of supply and Realtor.com county data, and the sources do not always agree. It is a snapshot of recent sales, not a forecast.` },
+  { q: `Is ${CN}, TN a buyer’s or seller’s market?`, a: `As of ${when}, our rating for ${CN} is “${t.label.toLowerCase()},” with the trend ${t.trend?.direction ?? 'steady'}. The rating blends Zillow’s Market Temperature Index, Redfin’s months of supply and Realtor.com county data, and the sources do not always agree. It is a snapshot of recent sales, not a forecast.` },
   { q: `What is the median home price in ${CN}, TN?`, a: `The median sale price was ${usd(f.medianPrice)} for the three months ending ${when}, ${word(f.yoy)} ${Math.abs(f.yoy).toFixed(1)}% from a year earlier (source: Redfin Data Center). The median is the middle sale price, so half of homes sold for more and half for less.` },
   { q: `How long do homes take to sell in ${CN}, TN?`, a: `The median was ${f.dom} days on market for the three months ending ${when}, and homes sold for an average of ${f.saleToList.toFixed(1)}% of list price (source: Redfin Data Center). Individual homes vary widely by price range and condition.` },
   { q: `What is the price per square foot in ${CN}, TN?`, a: `The median sale price per square foot was about $${Math.round(f.ppsf)} for the three months ending ${when}, ${word(f.ppsfYoy)} ${Math.abs(f.ppsfYoy).toFixed(1)}% from a year earlier (source: Redfin Data Center). It varies a lot by home size, age and location.` },
@@ -94,7 +93,7 @@ const schema = [
             <div><span>Months of supply</span><i>{f.monthsSupply}</i><i>{p.d.monthsSupply}</i></div>
           </div>
           <small class="legend">{CN} · {p.n}</small>
-          <a href={`/areas/${p.s}`} style="font-weight:800;display:block;margin-top:8px">{p.n} area guide →</a>
+          <a href={`/${p.s}`} style="font-weight:800;display:block;margin-top:8px">{p.n} area guide →</a>
         </div>
       ))}
     </div>
@@ -116,7 +115,7 @@ const schema = [
       <a href="/market-data"><b>Market data for all cities</b><small>Live charts and temperature for every area we serve.</small></a>
       <a href="/blog/monthly-market-report-2026-08"><b>Monthly market report</b><small>The latest report covering Franklin, Brentwood, Spring Hill and more.</small></a>
       <a href="/blog/is-now-a-good-time-to-buy-middle-tennessee"><b>Is now a good time to buy?</b><small>The questions that matter more than market timing.</small></a>
-      {areas.some((a) => a.slug === CS) && <a href={`/areas/${CS}`}><b>{CN} area page</b><small>Helpful local links and answers.</small></a>}
+      <a href={`/${CS}#about`}><b>About {CN}</b><small>Helpful local links and answers.</small></a>
       <a href="/mortgage-calculator"><b>Mortgage calculator</b><small>Estimate a monthly payment at today’s rates.</small></a>
       <a href="/sell#form"><b>What’s my {CN} home worth?</b><small>Request a free home value review.</small></a>
       {enabledCities.filter((o) => o.slug !== CS && o.peers.includes(CS)).map((o) => <a href={`/${o.slug}/${o.slug}-vs-${CS}`}><b>{o.name} vs {CN}</b><small>The two cities side by side.</small></a>)}

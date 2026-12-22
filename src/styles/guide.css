@@ -52,3 +52,6 @@
 .fg .relposts{margin:0 0 30px}
 .fg .relposts .sh{text-align:center}
 .fg .relposts .linkgrid a small{display:block;margin-top:6px;color:var(--muted)}
+
+/* Jump links: keep section titles clear of the sticky header */
+.fg section[id]{scroll-margin-top:36px}

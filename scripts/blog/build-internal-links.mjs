@@ -3,7 +3,7 @@
 //   node scripts/blog/build-internal-links.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 const { guideCities, cityNames } = await import('../../src/data/guide-cities.ts');
-const { pagesFor } = await import('../../src/data/guide-pages.ts');
+const { guideLinks } = await import('../../src/data/guide-pages.ts');
 const FILE = 'src/data/blog-internal.json';
 const list = JSON.parse(readFileSync(FILE, 'utf8'));
 const have = new Set(list.map((l) => l.id)), haveUrl = new Set(list.map((l) => l.url));
@@ -32,9 +32,9 @@ const add = (e) => { if (!have.has(e.id) && !haveUrl.has(e.url)) { list.push(e);
 for (const slug of Object.keys(guideCities).filter((c) => guideCities[c].enabled)) {
   const n = cityNames[slug], ct = tagCity(slug);
   add({ id: `${slug}-guide`, url: `/${slug}`, label: `${n} real estate guide`, tags: [ct, 'relocation', 'buyers', 'sellers'] });
-  for (const p of pagesFor(slug)) {
+  for (const p of guideLinks(slug)) {
     if (p.key === 'compare') add({ id: `${slug}-vs-${p.peer}`, url: `/${slug}/${p.slug}`, label: p.label, tags: [ct, 'relocation', 'cost of living'] });
-    else if (TOPIC[p.key]) add({ id: `${slug}-${p.key}`, url: `/${slug}/${p.slug}`, label: LABEL[p.key](n), tags: [ct, ...TOPIC[p.key]] });
+    else if (TOPIC[p.key]) add({ id: `${slug}-${p.key}`, url: p.href, label: LABEL[p.key](n), tags: [ct, ...TOPIC[p.key]] });
   }
 }
 writeFileSync(FILE, JSON.stringify(list, null, 2) + '\n');
