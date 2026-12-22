@@ -192,9 +192,9 @@
         "moving",
         "checklists"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-12-22",
+      "slug": "first-30-days-after-closing-homeowner-checklist"
     },
     {
       "id": "t11",
