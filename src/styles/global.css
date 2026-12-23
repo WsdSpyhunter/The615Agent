@@ -437,6 +437,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 
 /* Home: "Start here / Two ways to get moving" is centered over the two boxes */
 #paths .sh{justify-content:center;text-align:center}
+#paths{background:#364352}
 #paths .sh .kicker{display:block;margin-bottom:8px}
 
 /* End-of-post author and brand card (blog posts and monthly reports) */
