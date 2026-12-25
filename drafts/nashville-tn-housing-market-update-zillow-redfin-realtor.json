@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "slug": "nashville-tn-housing-market-update-zillow-redfin-realtor",
+  "topicId": "t47",
+  "created": "2026-12-25",
+  "status": "draft",
+  "title": "Nashville TN Housing Market: Latest Redfin and Rate Data",
+  "description": "A plain look at the Nashville TN housing market using dated Redfin numbers and the Freddie Mac rate, plus how to read months of supply and days on market.",
+  "category": "Market Update",
+  "keyword": "Nashville TN housing market",
+  "body": "Market headlines tend to say one thing for the whole country, but Nashville has its own numbers. Here is what the dated data shows right now, and how to read it without overreacting.\n\nI'll stick to figures I can name with a source and an \"as of\" date. Where a source's number comes without a date I can verify, I'll point you to the source instead of quoting it.\n\n## What Redfin shows for Nashville\n\n{{img:0}}\n\nRedfin publishes two views that are useful side by side. One covers the Nashville metro area over a recent four-week window. The other covers the city of Nashville over a rolling three months.\n\nFor the Nashville metro area, in the four weeks ending December 20, 2026, Redfin reports:\n\n- Median sale price of $468,318\n- Median days on market of 72\n- Sale-to-list ratio of 97.4%\n- Months of supply of 5.9\n- 1,998 homes sold\n\nFor the city of Nashville, with data as of November 30, 2026 (Redfin, rolling three months), Redfin reports:\n\n- Median sale price of $450,571, down 4.1% from a year earlier\n- Median days on market of 65\n- Average sale-to-list ratio of 97.2%\n- 4,892 active listings\n- 6.5 months of supply\n\nThese two sets cover different areas and different time windows, so I would not line them up and call the gap a trend. Each one is a snapshot. You can see the underlying data yourself at the [Redfin Data Center](https://www.redfin.com/news/data-center/), and I keep a summary on the [Nashville housing market data](/nashville#housing-market) page.\n\n## How to read months of supply and days on market\n\nMonths of supply is how long it would take to sell every active listing at the current pace of sales. Under 4 months favors sellers. From 4 to 6 months is balanced. Over 6 months favors buyers.\n\nBy that scale, the metro figure of 5.9 months (Redfin, four weeks ending December 20, 2026) falls in the balanced range. The city figure of 6.5 months (Redfin, as of November 30, 2026) falls in the range that favors buyers. That is a description of those two snapshots, not a forecast of where either number goes next.\n\nDays on market tells you how long homes sat before going under contract. A median of 72 days for the metro area (Redfin, four weeks ending December 20, 2026) means half of the homes that sold took longer than that and half took less. It is a median across every price range and area, so a specific home in a specific price range can behave very differently.\n\nSale-to-list ratio shows how close final prices came to asking prices. Redfin's 97.4% for the metro area (four weeks ending December 20, 2026) and 97.2% for the city (as of November 30, 2026) are averages. They do not tell you what any one seller accepted.\n\n## Mortgage rates in the picture\n\nRates affect monthly payment, and they are easy to track. Freddie Mac's 30-year fixed mortgage rate was 7.21% for the week of December 24, 2026, as published through FRED at the Federal Reserve Bank of St. Louis. You can check the latest weekly reading at Freddie Mac's 30-year rate on FRED.\n\nNobody can reliably predict where rates will go. Waiting for them to fall is a bet in either direction, and the cost of waiting is real even if it is easy to overlook. That cost can include rent paid, price changes, or losing a home you wanted.\n\nIf you want to see how a rate changes a payment, use the [mortgage calculator](/mortgage-calculator) with your own inputs. Property taxes and insurance depend on the exact address, so check the county for taxes before you rely on any estimate.\n\n## Zillow and Realtor.com\n\nZillow and Realtor.com each publish their own gauges of local conditions. Zillow has a market temperature index for metro areas, and Realtor.com publishes a hotness measure by county. Both are updated on their own schedules, so the current reading is best taken from the source.\n\nThe public pages are at Zillow Research and [Realtor.com Research](https://www.realtor.com/research/data/). Because each company builds its index with its own method, the scores are not interchangeable with Redfin's months of supply or days on market. When you compare them, look at whether they point in the same general direction, and note the date on each page.\n\nThis is also why I lean on local data over national headlines. Conditions can differ a lot between cities, price ranges and neighborhoods.\n\n## Using the data for your own search\n\nCity and metro numbers are a starting point. They cannot tell you how a particular home will price, how long it will sit, or what a seller will accept.\n\nA few practical ways to use them:\n\n- Compare the city-level numbers with the town you are actually considering. Nearby areas can read differently. I track [Franklin](/franklin/housing-market) and other I-65 corridor towns on the [market data](/market-data) page.\n- Pair the market with your own readiness: stable income, an emergency fund after closing, and a payment that fits comfortably.\n- Ask about negotiating. Depending on the seller, the home and the market, a buyer can ask about seller-paid closing costs or a rate buydown. A lender has to confirm what is allowed for your loan.\n- Verify school assignment and property taxes for any home you are serious about, using the school district and the county. Both depend on the exact address.\n\nFor sellers, the same numbers show that days on market and sale-to-list ratios are worth understanding before you set a price. Your home's condition, price range and location matter more to your plan than a metro median does.\n\n## Talk it through\n\nIf you are buying, the [Get Matched form](/buy#form) is the simplest way to start. Scott schedules a call, and you will be talking within the next 48 hours.\n\nIf you are selling and want to know where your home fits in the current numbers, use the [home value form](/sell#form) to get started. I'm happy to walk through the data with you either way, with no pressure to make a move.",
+  "faq": [
+    {
+      "q": "What is the median sale price in the Nashville metro area?",
+      "a": "Redfin reports a median sale price of $468,318 for the Nashville metro area in the four weeks ending December 20, 2026. That figure covers all price ranges and areas, so individual homes will differ."
+    },
+    {
+      "q": "How many months of supply does Nashville have?",
+      "a": "Redfin shows 6.5 months of supply for the city of Nashville as of November 30, 2026 (rolling three months), and 5.9 months for the metro area in the four weeks ending December 20, 2026. Under 4 months favors sellers, 4 to 6 is balanced, and over 6 favors buyers."
+    },
+    {
+      "q": "How long are homes taking to sell in Nashville?",
+      "a": "Redfin reports a median of 72 days on market for the Nashville metro area in the four weeks ending December 20, 2026. For the city of Nashville, it reports 65 days as of November 30, 2026 (rolling three months)."
+    },
+    {
+      "q": "What is the current 30-year mortgage rate?",
+      "a": "Freddie Mac's 30-year fixed rate was 7.21% for the week of December 24, 2026, as published through FRED at the Federal Reserve Bank of St. Louis. Your own rate depends on your lender, credit and loan type."
+    }
+  ],
+  "hero": {
+    "provider": "Pixabay",
+    "id": 1867187,
+    "url": "https://pixabay.com/get/g8be30388de2e40056800f18c78c3cbea7538086105ad2ec645c4a7b6d616c912ff02a214e74fe33ef3a63325a258872ede4156ef4334857052c86d12fbffa9b4_1280.jpg",
+    "preview": "https://pixabay.com/get/g40465ff4044c203168b3e906847408f698ecfbbf628d7d1436d5802eeeb4a77288aa44e0bd3ef3ecbcaa512878e8b6d90d087a5ba6a9442e1b5a309490fa353f_640.jpg",
+    "width": 3352,
+    "height": 2286,
+    "alt": "Photo: House, home, suburban, residential, property",
+    "credit": "Pexels",
+    "creditUrl": "https://pixabay.com/users/Pexels-2286921/",
+    "page": "https://pixabay.com/photos/house-garage-driveway-architecture-1867187/",
+    "home": "https://pixabay.com"
+  },
+  "inline": [
+    {
+      "provider": "Pixabay",
+      "id": 1477041,
+      "url": "https://pixabay.com/get/g15f4a10ea2d2f649bee004f595b9147e1809d5dc65afab114678998323207955d21c675bb7fdd7e040c628456f8d280c9e2ed589bef95e514759ca484bbe1d52_1280.jpg",
+      "preview": "https://pixabay.com/get/g58e42d0683ab78aa8fe473399c48dfab0793871d99c22572d3dad7d5aa5c2fa6eddd6af14a3aff2a06297f400248b0c5ce76281071d5abfac757bf3c04dc10c0_640.jpg",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Photo: Modern-house, luxury-home, villa, swimming-pool, glass-wall",
+      "credit": "Giovanni_cg",
+      "creditUrl": "https://pixabay.com/users/Giovanni_cg-1760325/",
+      "page": "https://pixabay.com/photos/house-pool-interior-design-1477041/",
+      "home": "https://pixabay.com"
+    }
+  ],
+  "choices": [
+    {
+      "provider": "Pixabay",
+      "id": 1867187,
+      "url": "https://pixabay.com/get/g8be30388de2e40056800f18c78c3cbea7538086105ad2ec645c4a7b6d616c912ff02a214e74fe33ef3a63325a258872ede4156ef4334857052c86d12fbffa9b4_1280.jpg",
+      "preview": "https://pixabay.com/get/g40465ff4044c203168b3e906847408f698ecfbbf628d7d1436d5802eeeb4a77288aa44e0bd3ef3ecbcaa512878e8b6d90d087a5ba6a9442e1b5a309490fa353f_640.jpg",
+      "width": 3352,
+      "height": 2286,
+      "alt": "Photo: House, home, suburban, residential, property",
+      "credit": "Pexels",
+      "creditUrl": "https://pixabay.com/users/Pexels-2286921/",
+      "page": "https://pixabay.com/photos/house-garage-driveway-architecture-1867187/",
+      "home": "https://pixabay.com"
+    },
+    {
+      "provider": "Pixabay",
+      "id": 1477041,
+      "url": "https://pixabay.com/get/g15f4a10ea2d2f649bee004f595b9147e1809d5dc65afab114678998323207955d21c675bb7fdd7e040c628456f8d280c9e2ed589bef95e514759ca484bbe1d52_1280.jpg",
+      "preview": "https://pixabay.com/get/g58e42d0683ab78aa8fe473399c48dfab0793871d99c22572d3dad7d5aa5c2fa6eddd6af14a3aff2a06297f400248b0c5ce76281071d5abfac757bf3c04dc10c0_640.jpg",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Photo: Modern-house, luxury-home, villa, swimming-pool, glass-wall",
+      "credit": "Giovanni_cg",
+      "creditUrl": "https://pixabay.com/users/Giovanni_cg-1760325/",
+      "page": "https://pixabay.com/photos/house-pool-interior-design-1477041/",
+      "home": "https://pixabay.com"
+    }
+  ],
+  "checks": {
+    "words": 1054,
+    "linksChecked": [
+      {
+        "id": "redfin-data",
+        "url": "https://www.redfin.com/news/data-center/",
+        "status": 200
+      },
+      {
+        "id": "fred-mortgage-rate",
+        "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+        "status": 0
+      },
+      {
+        "id": "zillow-research",
+        "url": "https://www.zillow.com/research/data/",
+        "status": 403
+      },
+      {
+        "id": "realtor-research",
+        "url": "https://www.realtor.com/research/data/",
+        "status": 200
+      }
+    ],
+    "dropped": [
+      {
+        "id": "fred-mortgage-rate",
+        "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+        "status": 0
+      },
+      {
+        "id": "zillow-research",
+        "url": "https://www.zillow.com/research/data/",
+        "status": 403
+      }
+    ],
+    "review": {
+      "ok": true,
+      "issues": []
+    },
+    "compliance": {
+      "hard": [],
+      "soft": []
+    },
+    "quote": null,
+    "quoteNote": null,
+    "dataPointsUsed": [
+      "Redfin Nashville metro, 4 weeks ending 2026-12-20: median sale price $468,318, median days on market 72, sale-to-list 97.4%, months of supply 5.9, 1,998 homes sold",
+      "Redfin Nashville city, as of 2026-11-30 (rolling 3 months): median sale price $450,571, down 4.1% year over year; median days on market 65; sale-to-list 97.2%; 4,892 active listings; 6.5 months of supply",
+      "Freddie Mac via FRED, week of 2026-12-24: 30-year fixed rate 7.21%"
+    ],
+    "model": "claude-sonnet-5-5",
+    "failedChecks": false
+  }
+}

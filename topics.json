@@ -908,9 +908,9 @@
         "data",
         "nashville"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-12-25",
+      "slug": "nashville-tn-housing-market-update-zillow-redfin-realtor"
     },
     {
       "id": "t48",
