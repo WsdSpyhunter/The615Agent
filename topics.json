@@ -265,9 +265,9 @@
       "linkTags": [
         "sellers"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2026-12-29",
+      "slug": "what-is-my-home-worth-price-opinion-vs-online-estimate"
     },
     {
       "id": "t15",

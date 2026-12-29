@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "status": {
   "fed": "ok: 14 items listed, 14 pages read, 5 quotes kept",
-  "fhfa": "failed: HTTP 503",
+  "fhfa": "ok: 10 items listed, 10 pages read, 0 quotes kept",
   "cfpb": "ok: 14 items listed, 14 pages read, 0 quotes kept",
   "treasury": "ok: 10 items listed, 10 pages read, 0 quotes kept"
  },
