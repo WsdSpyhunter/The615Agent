@@ -358,9 +358,9 @@
         "thompsons station",
         "relocation"
       ],
-      "status": "unused",
-      "usedOn": null,
-      "slug": null
+      "status": "draft",
+      "usedOn": "2027-01-01",
+      "slug": "moving-to-thompsons-station-choosing-a-neighborhood"
     },
     {
       "id": "t20",
